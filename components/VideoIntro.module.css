@@ -1,0 +1,554 @@
+.hero {
+  position: relative;
+  top: 0;
+  min-height: 100svh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  overflow: hidden;
+  isolation: isolate;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  color: #fff8ee;
+  background: #020202;
+}
+
+.videoStage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(1.04);
+  animation: videoReveal 820ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
+  will-change: opacity, transform;
+}
+
+.ambientVideo,
+.mainVideo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.ambientVideo {
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  opacity: 0.28;
+  filter: blur(12px) brightness(0.88);
+  transform: scale(1.06);
+}
+
+.mainVideo {
+  inset: 0;
+  z-index: 1;
+  opacity: 0.96;
+}
+
+.videoGrain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: soft-light;
+  background-image:
+    radial-gradient(circle at 18% 32%, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 82% 64%, rgba(255, 255, 255, 0.58) 0 1px, transparent 1.6px);
+  background-size: 5px 5px, 7px 7px;
+}
+
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.03) 42%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.02) 34%, rgba(0, 0, 0, 0.6) 100%),
+    radial-gradient(circle at 72% 34%, rgba(255, 131, 55, 0.18), transparent 32rem),
+    radial-gradient(circle at 30% 78%, rgba(73, 152, 255, 0.08), transparent 28rem),
+    radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.24) 88%);
+}
+
+.contentWrap {
+  position: relative;
+  z-index: 10;
+  width: min(620px, 43vw);
+  margin-left: auto;
+  margin-right: clamp(24px, 5vw, 84px);
+  text-align: right;
+  transform: translateY(3vh);
+}
+
+.reveal {
+  --reveal-x: 0;
+  --reveal-y: 20px;
+  opacity: 0;
+  transform: translate3d(var(--reveal-x), var(--reveal-y), 0);
+  animation: heroReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.name {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.nameLine {
+  display: block;
+  color: #fff9ef;
+  font-size: 3.5rem;
+  font-weight: 950;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2),
+    0 18px 80px rgba(0, 0, 0, 0.58);
+  animation-delay: 260ms;
+}
+
+.nameLineLast {
+  width: fit-content;
+  margin-left: auto;
+  padding-right: 0.08em;
+  color: transparent;
+  background: linear-gradient(100deg, #fff8ed 0%, #ffd66b 34%, #2f80ed 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 0 28px 110px rgba(47, 128, 237, 0.24);
+  animation-delay: 340ms;
+}
+
+.roles {
+  max-width: 100%;
+  margin: 22px 0 0;
+  color: rgba(194, 224, 255, 0.92);
+  font-size: 0.92rem;
+  font-weight: 820;
+  line-height: 1.5;
+  animation-delay: 180ms;
+}
+
+.subheadline {
+  max-width: 100%;
+  margin: 18px 0 0;
+  color: #fff8e9;
+  font-size: 1.35rem;
+  font-weight: 820;
+  line-height: 1.26;
+  animation-delay: 420ms;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+  animation-delay: 520ms;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 850;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.primaryAction {
+  color: #061421;
+  background: linear-gradient(135deg, #ffd85e, #f2c94c 42%, #7bc7ff);
+  box-shadow: 0 18px 44px rgba(47, 128, 237, 0.2);
+}
+
+.secondaryAction {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f6fbff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.primaryAction:hover,
+.primaryAction:focus-visible,
+.secondaryAction:hover,
+.secondaryAction:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.secondaryAction:hover,
+.secondaryAction:focus-visible {
+  border-color: rgba(123, 199, 255, 0.48);
+  background: rgba(47, 128, 237, 0.16);
+}
+
+.controls {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  z-index: 12;
+  display: flex;
+  gap: 10px;
+  animation-delay: 620ms;
+}
+
+.controlButton,
+.soundHint,
+.scrollCue {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff9ef;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.045));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 18px 60px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(8px) saturate(1.12);
+  -webkit-backdrop-filter: blur(8px) saturate(1.12);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.controlButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.controlButton:hover,
+.controlButton:focus-visible,
+.soundHint:hover,
+.soundHint:focus-visible,
+.scrollCue:hover,
+.scrollCue:focus-visible {
+  border-color: rgba(255, 166, 98, 0.46);
+  background: linear-gradient(135deg, rgba(255, 149, 74, 0.22), rgba(255, 255, 255, 0.075));
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.scrollCue:hover,
+.scrollCue:focus-visible {
+  transform: translate3d(-50%, -2px, 0);
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: #ffd0ae;
+}
+
+.soundHint {
+  position: absolute;
+  top: 86px;
+  right: 28px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: rgba(255, 249, 239, 0.92);
+  font-size: 0.76rem;
+  font-weight: 760;
+  animation-delay: 700ms;
+}
+
+.soundDot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ff934f;
+  box-shadow: 0 0 18px rgba(255, 126, 58, 0.9);
+}
+
+.soundDot::after {
+  position: absolute;
+  inset: -7px;
+  content: "";
+  border: 1px solid rgba(255, 147, 79, 0.48);
+  border-radius: inherit;
+  animation: soundPulse 1.9s ease-out infinite;
+}
+
+.scrollCue {
+  --reveal-x: -50%;
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 12;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 78px;
+  padding: 13px 14px 12px;
+  border-radius: 999px;
+  color: rgba(255, 249, 239, 0.72);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transform: translate3d(-50%, var(--reveal-y), 0);
+  animation-delay: 780ms;
+}
+
+.scrollCue i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 36px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.scrollCue i::after {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  width: 1px;
+  height: 22px;
+  content: "";
+  background: linear-gradient(180deg, transparent, #ff9a58 72%, #fff6ea);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes videoReveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroReveal {
+  to {
+    opacity: 1;
+    transform: translate3d(var(--reveal-x), 0, 0);
+  }
+}
+
+@keyframes soundPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes scrollPulse {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(66px);
+  }
+}
+
+@media (min-width: 640px) {
+  .nameLine {
+    font-size: 4.4rem;
+  }
+
+  .subheadline {
+    font-size: 1.55rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding: 54px;
+  }
+
+  .nameLine {
+    font-size: 5.1rem;
+  }
+
+  .subheadline {
+    font-size: 1.7rem;
+  }
+}
+
+@media (min-width: 1240px) {
+  .nameLine {
+    font-size: 5.9rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .contentWrap {
+    width: min(470px, 44vw);
+    margin-right: 24px;
+    transform: translateY(1vh);
+  }
+
+  .nameLine {
+    font-size: 3.25rem;
+    line-height: 0.92;
+  }
+
+  .roles {
+    margin-top: 12px;
+    font-size: 0.72rem;
+  }
+
+  .subheadline {
+    margin-top: 12px;
+    font-size: 1.05rem;
+  }
+
+  .actions {
+    margin-top: 14px;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    place-items: end start;
+    padding: 24px 20px 114px;
+  }
+
+  .mainVideo {
+    opacity: 0.94;
+  }
+
+  .ambientVideo {
+    opacity: 0.26;
+    filter: blur(8px) brightness(0.88);
+  }
+
+  .videoOverlay {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.12) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.02) 36%, rgba(0, 0, 0, 0.74) 100%),
+      radial-gradient(circle at 74% 34%, rgba(255, 120, 42, 0.11), transparent 24rem),
+      radial-gradient(circle at 18% 76%, rgba(73, 152, 255, 0.06), transparent 20rem);
+  }
+
+  .contentWrap {
+    justify-self: end;
+    width: min(330px, 86vw);
+    margin-right: 0;
+    margin-left: auto;
+    text-align: right;
+    transform: translateY(0);
+  }
+
+  .nameLine {
+    font-size: 2.24rem;
+    line-height: 0.94;
+  }
+
+  .roles {
+    margin-top: 12px;
+    font-size: 0.64rem;
+    line-height: 1.35;
+  }
+
+  .subheadline {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    line-height: 1.28;
+  }
+
+  .actions {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 0.64rem;
+  }
+
+  .controls {
+    top: 18px;
+    right: 18px;
+    gap: 8px;
+  }
+
+  .controlButton {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+
+  .controlButton span:last-child {
+    display: none;
+  }
+
+  .soundHint {
+    top: 68px;
+    right: 18px;
+  }
+
+  .scrollCue {
+    bottom: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .videoStage,
+  .reveal {
+    animation: none;
+    opacity: 1;
+  }
+
+  .videoStage {
+    transform: scale(1);
+  }
+
+  .reveal {
+    transform: translate3d(var(--reveal-x), 0, 0);
+  }
+
+  .soundDot::after,
+  .scrollCue i::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .nameLine {
+    font-size: 2rem;
+  }
+
+  .subheadline {
+    font-size: 0.82rem;
+  }
+}
